@@ -1,0 +1,68 @@
+# Nepali month names
+bs_months = [
+    "Baisakh", "Jestha", "Ashadh", "Shrawan",
+    "Bhadra", "Ashwin", "Kartik", "Mangsir",
+    "Poush", "Magh", "Falgun", "Chaitra"
+]
+
+customers = [
+    {
+        "name": "Ramesh Thapa",
+        "date": "1985-06-24",
+        "cal": "AD",
+        "need": "BS",
+        "style": "full"
+    },
+    {
+        "name": "Sunita Karki",
+        "date": "2055-09-10",
+        "cal": "BS",
+        "need": "AD",
+        "style": "iso"
+    }
+]
+
+def convert_date(date_str, from_cal, to_cal):
+
+    year, month, day = date_str.split("-")
+
+    year = int(year)
+
+    # if both calendars are same
+    if from_cal == to_cal:
+        return date_str
+
+    # AD to BS
+    if from_cal == "AD" and to_cal == "BS":
+        year = year + 56
+
+    # BS to AD
+    elif from_cal == "BS" and to_cal == "AD":
+        year = year - 56
+
+    return str(year) + "-" + month + "-" + day
+
+# display results
+for customer in customers:
+
+    new_date = convert_date(
+        customer["date"],
+        customer["cal"],
+        customer["need"]
+    )
+
+    if customer["style"] == "full" and customer["need"] == "BS":
+
+        y, m, d = new_date.split("-")
+
+        month_name = bs_months[int(m) - 1]
+
+        print(customer["name"],
+              "| Original:", customer["date"], customer["cal"],
+              "| Converted:", d + "th", month_name + ",", y, "BS")
+
+    else:
+
+        print(customer["name"],
+              "| Original:", customer["date"], customer["cal"],
+              "| Converted:", new_date, customer["need"])
